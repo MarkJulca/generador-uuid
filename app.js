@@ -39,6 +39,30 @@ app.get('/api/get-uuid', function(req, res) {
      res.send(uuidv4())
  });
 
+//PROVOCANDO EL  e rror
+app.get('/tmp',function(req,res){
+//Hace peticion en google
+const options = {
+  host: 'google.com',
+  path: '/'
+};
+
+const request = http.request(options, function (r) {
+  let data = '';
+  r.on('data', function (chunk) {
+    data += chunk;
+  });
+//cuando finaliza la respuesta le lanzamos e rror provocandolo
+  r.on('end', function () {
+    throw new Error();
+  });
+});
+
+request.on('error', function (e) {
+  res.send('err')
+});
+request.end();
+});
 
 // Error 404 (debe ir al final)
 app.use((req, res) => {

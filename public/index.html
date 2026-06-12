@@ -11,9 +11,9 @@
 </head>
 <body>
 <div style="text-align: center">
-    <h1>Identificador único universal (UUID)</h1><br>
+    <h1>Identificador único universal (UUID) by Mark </h1><br>
     <!--Boton que hace llamada  a la API por medio del click llama a la función getUuid-->
-    <button onclick="getUuid()">Generar</button>
+    <button onclick="getUuid()">Dale click Generar</button>
     <h4 id="result"></h4>
 </div>
 </body>
@@ -23,7 +23,7 @@
     function getUuid() {
         $.ajax({
             //llamada a esta ruta
-            url: "http://127.0.0.1:8080/api/get-uuid",
+            url: "http://44.219.162.17/api/get-uuid",
             type: 'GET',
             success: function (res) {
                 console.log(res);
