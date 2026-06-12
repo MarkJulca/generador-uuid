@@ -11,6 +11,9 @@ var compression = require('compression');
 require('dotenv').config();
 //uuid para generar identificadores únicos. de la libreria uuid, específicamente la versión 4 (v4) que genera UUIDs aleatorios.
 const {v4: uuidv4} = require('uuid');
+//Obteniendo cors
+const cors = require('cors');  //<----
+
 
 // Configuración de la aplicación Express
 const app = express();
@@ -18,6 +21,10 @@ const app = express();
 app.use(helmet({contentSecurityPolicy: false}));  // Ayuda a proteger aplicaciones Express
 // Configuración de compresión para mejorar el rendimiento de la aplicación al comprimir las respuestas HTTP
 app.use(compression());
+
+//Habilitando CORS para permitir solicitudes desde cualquier origen (útil para desarrollo y pruebas)
+app.use(cors()); //<----
+
 
 // Creamos Servidor HTTP
 const serverHttp = http.createServer(app);
